@@ -1,0 +1,39 @@
+server:
+  port: 8081
+spring:
+  # 可以通过环境变量覆盖配置，便于Docker部署
+  rabbitmq:
+    host: ${RABBITMQ_HOST:117.72.165.126}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:admin}
+    password: ${RABBITMQ_PASSWORD:Hanluning123456.}
+  application:
+    name: hmdp
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:117.72.165.126}:${MYSQL_PORT:3306}/hmdp?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:Hanluning123456.}
+  redis:
+    host: ${REDIS_HOST:117.72.165.126}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:Hanluning123456.}
+
+    lettuce:
+      pool:
+        max-active: 30
+        max-idle: 15
+        min-idle: 5
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity # 别名扫描包
+logging:
+  level:
+    com.hmdp: info  # 生产环境建议使用info级别
+minio:
+  endpoint: http://${MINIO_HOST:117.72.165.126}:${MINIO_PORT:19000}
+  access-key: ${MINIO_ACCESS_KEY:admin}
+  secret-key: ${MINIO_SECRET_KEY:Hanluning123456.}
+  bucket-name: ${MINIO_BUCKET_NAME:hwzc}

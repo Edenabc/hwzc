@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: hmdp-backend
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - TZ=Asia/Shanghai
+      # 数据库配置
+      - MYSQL_HOST=117.72.165.126
+      - MYSQL_PORT=3306
+      - MYSQL_USERNAME=root
+      - MYSQL_PASSWORD=Hanluning123456.
+      # Redis配置
+      - REDIS_HOST=117.72.165.126
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=Hanluning123456.
+      # RabbitMQ配置
+      - RABBITMQ_HOST=117.72.165.126
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USERNAME=admin
+      - RABBITMQ_PASSWORD=Hanluning123456.
+      # MinIO配置
+      - MINIO_HOST=117.72.165.126
+      - MINIO_PORT=19000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=Hanluning123456.
+      - MINIO_BUCKET_NAME=hwzc
+    networks:
+      - hmdp-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: hmdp-nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/html/:/usr/share/nginx/html
+      - ./nginx/conf/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - backend
+    networks:
+      - hmdp-network
+
+networks:
+  hmdp-network:
+    driver: bridge
